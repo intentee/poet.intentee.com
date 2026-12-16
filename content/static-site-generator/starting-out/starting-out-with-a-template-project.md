@@ -1,58 +1,40 @@
 +++
-description = "Start your first Poet project by copying a GitHub template and running the local development server."
+title = "Start with a template (optional)"
+description = "Choose a starter and run Poet alongside the template’s asset build."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
-title = "Starting out with a template project"
 
 [[collection]]
 name = "docs"
-parent = "static-site-generator/starting-out/index"
-
-[[collection]]
-name = "create_content"
+parent = "static-site-generator/introduction/index"
+after = "static-site-generator/starting-out/style-your-content"
 +++
 
-The easiest way to start a project with Poet is to use one of the template repositories you can find on our GitHub. We currently provide two templates:
+If you’ve been following along with the field notes, you can [keep working on that project](static-site-generator/building-blocks/code-blocks). If you’d rather start with CSS and live reload set up for you, try one of our templates.
 
-- [Minimal template](https://github.com/intentee/poet-template-minimal), a basic template with no content. We will be using this template throughout Poet's documentation to guide you through the process of creating content step by step.
-- [Documentation template](https://github.com/intentee/poet-template-docs), a template for creating documentation websites. This template comes with a few example pages organized into a collection with a navigation menu and a few other components typical for documentation pages to help you get started quickly. This documentation itself is built using this template.
+## Choose a project
 
-## Using template repository
+The [minimal template](https://github.com/intentee/poet-template-minimal) gives you a layout and a build pipeline. The [documentation template](https://github.com/intentee/poet-template-docs) adds examples of collections and navigation. Choose **Use this template** on GitHub to create your own repository, then clone it.
 
-To use a template repository, navigate to its GitHub page (for example, to https://github.com/intentee/poet-template-minimal for the minimal template) and then click the "Use this template" button to create a new repository in your GitHub account:
+You can also try the minimal starter locally without creating a repository.
 
-<Figure 
-    alt="Using a template repository"
-    src="resources/media/starting-out-with-a-template-project/using-template.avif"
-/>
+```bash
+git clone https://github.com/intentee/poet-template-minimal.git field-notes
+cd field-notes
+```
 
-You will be able to name this project anthing you want and also choose whether you want it to be public or private. 
+## Preview the site
 
-Next, clone the repository to be able to access it locally.
-
-### Cloning the template repository
-
-Alternatively, if you don't want to use GitHub, you can clone the template repository directly using git and clean up its history. The result will be the same in the end.
-
-## Running the project locally
-
-Once you have the template repository cloned, navigate to its folder in your terminal and run (you may need install GNU Make for this):
+If you’re already running `poet watch .`, stop it with Ctrl+C to free up port 8050. With [Poet installed](#install), check that GNU Make, Node.js and npm are available. Run this from the directory containing the Makefile.
 
 ```bash
 make watch
 ```
 
-This will start a local server; you can access the site in your web browser at `http://127.0.0.1:8050/` and you will see something like this:
+Wait for the asset build to finish and open `http://127.0.0.1:8050/`. Edit the title in `content/index.md` and check the browser tab. If the project uses a different address, follow the server log.
 
-<Figure 
-    alt="Poet's minimal template running locally"
-    src="resources/media/starting-out-with-a-template-project/hello-poet.avif"
-/>
+## Know which process to run
 
-Poet comes with a live preload function, so `make watch` will also watch for any changes you make to the project. 
+The template’s Make target coordinates asset compilation and Poet. Running `poet watch .` alone rebuilds pages from content and shortcodes but does not run esbuild. If you see an asset error, check the asset build and [entry point names](static-site-generator/references/where-to-put-css-js-assets).
 
-If you only want to watch for the changes in the content files (i.e., files not in assets), you can run:
-
-```bash
-poet watch .
-```
+Press Ctrl+C before switching projects. For the rest of these guides we’ll use the [field notes project](static-site-generator/starting-out/create-your-first-page).

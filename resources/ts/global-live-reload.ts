@@ -19,6 +19,7 @@ function onUpdatedHTML(updatedHTML: string) {
       style: "morph",
     },
   });
+  document.dispatchEvent(new Event("poet:live-reloaded"));
 }
 
 function keepSocketAlive() {

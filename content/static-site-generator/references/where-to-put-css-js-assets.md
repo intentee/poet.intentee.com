@@ -1,76 +1,36 @@
 +++
-description = "Organize assets in the appropriate directories, add them to the layout files, and render them in the desired locations."
+title = "Asset paths"
+description = "Find the file names and paths recognized by the Jarmuz preset for Poet."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
-title = "Where to put CSS, JS, and other assets"
 
 [[collection]]
 name = "docs"
-after = "static-site-generator/references/layouts"
 parent = "static-site-generator/references/index"
-
-[[collection]]
-name = "create_content"
+after = "static-site-generator/references/using-props"
 +++
 
-## Location for the CSS, JS, and other files
+Poet reads an esbuild manifest. Your bundler decides which files are entry points. This documentation uses `jarmuz-preset-poet` 0.13.3.
 
-Poet comes with a preset for [Jarmuz](https://github.com/intentee/jarmuz), a project building tool created by our team. This preset is created specifically for using it for Poet and esbuild and if you want to use it, you need to place your CSS, JS, and other asset files in their corresponding subdirectories in the `/resources/` directory. Specifically, you should place:
+## Preset entry points
 
-- CSS files in the `/resources/css/` directory
-- JS files in the `/resources/js/` directory
-- Image, videos, and other files in the `/resources/media/` directory
+- **Styles** go directly in `resources/css/`. Start the name with `component-`, `fragment-`, `global-`, `layout-` or `page-` and end it with `.css`. For example, `layout-minimal.css` is an entry point.
+- **Scripts** go directly in `resources/ts/`, including JavaScript files. Use `controller`, `global` or `worker` followed by a hyphen or underscore. Supported extensions are `.js`, `.mjs`, `.ts` and `.tsx`. One example is `global-site.ts`.
+- **Media** can be nested under `resources/media/`. This site uses WebP, AVIF, PNG, SVG and WebM files. The preset also supports ZIP archives.
 
-<Note>
-    Alternatively, you can configure esbuild yourself according to your preferences. In that case, you can place your CSS and other asset files anywhere you want, but you will need to set up esbuild to ensure it generates the `esbuild-meta.json` file.
-</Note>
+A file called `styles.css` is not an entry point under this preset. Import it from a recognized entry point or rename it. A script in `resources/js/` also needs a different configuration.
 
-## Adding CSS, JS and other files to your layouts
+## Use your own build
 
-To include CSS, JS and other files in your layouts, you need to use the `context.assets.add()` function inside the `template()` function of your layout. 
+Start with the [stylesheet from the tutorial](static-site-generator/starting-out/style-your-content). With Node.js and npm installed, run these commands from the project root.
 
-The `context.assets.add()` function takes the path to the file as an argument, for example:
-
-```html label:"rhai"
-fn template(context, props, content) {
-  context.assets.add("resources/css/styles.css");
-
-  component {
-    <div class="page">
-      {content}
-    </div>
-  }
-}
+```bash
+npm install --save-dev esbuild
+npx esbuild resources/css/layout-minimal.css --bundle --outdir=assets --metafile=esbuild-meta.json
 ```
 
-Adding the file this way results in this file being included in the final HTML output of the page using a `&lt;link&gt;` tag in the `&lt;head&gt;` section or anywhere else you decide to render the assets using the `context.assets.render()` function.
+Now [register and render](static-site-generator/references/managing-assets) the stylesheet. Repeat the esbuild command after changing it. Keep the output and manifest together when building pages.
 
-## Rendering the assets
+## Diagnose missing assets
 
-<Note>
-    Poet never adds code without you explicitly asking for it. So, to render the assets, you need to use the `context.assets.render()` function in your layout.
-</Note>
-
-Here's an example of using the `context.assets.render()` function in a layout:
-
-```html label:"rhai"
-fn template(context, props, content) {
-  context.assets.add("resources/css/layout-minimal.css");
-
-  if context.is_watching {
-    context.assets.add("resources/ts/global-live-reload.mjs");
-  }
-
-  component {
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        {context.assets.render()}
-      </head>
-      <body>
-        {content}
-      </body>
-    </html>
-  }
-}
-```
+Look for the exact source path in `esbuild-meta.json`. Check spelling and capitalization, then check whether the input produces its own output or belongs to a bundle. Register the entry point, even when the rules you changed live in an imported file.

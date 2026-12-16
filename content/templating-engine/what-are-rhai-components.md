@@ -1,27 +1,45 @@
 +++
-description = "Understand how Poet extends Rhai scripting language by introducing the component block and learn more about Rhai."
-id = "templating-engine-initial-page"
+title = "Rhai components"
+description = "Learn where Rhai expressions and markup go in a Poet shortcode."
 layout = "LayoutDocumentationPage"
+id = "templating-engine-initial-page"
 primary_collection = "docs"
-title = "What are Rhai Components?"
 
 [[collection]]
-after = "templating-engine/index"
 name = "docs"
-parent = "templating-engine/index"
-
-[[collection]]
-name = "create_content"
+parent = "static-site-generator/building-blocks/index"
+after = "static-site-generator/building-blocks/previous-next-navigation"
 +++
 
-Poet's shortcodes syntax is based on the [Rhai scripting language](https://rhai.rs/). 
+Poet uses [Rhai](https://rhai.rs/book/) to run shortcode functions during a build. A `component` block lets you write HTML and call other components inside Rhai. The browser receives the rendered markup.
 
-Rhai is a small, fast, easy-to-use scripting language and evaluation engine that integrates tightly with Rust.
+## Run logic before the markup
 
-The only extension that Poet makes to Rhai is the `component { ... }` block inside which you can place a JSX-like syntax. This syntax is very simialar to [JSX](https://react.dev/learn/writing-markup-with-jsx) and we explain the differences based on some examples in the [Poet and JSX differences](templating-engine/poet-and-jsx-differences) article.
+Create `shortcodes/Byline.rhai`. This component chooses a credit before it renders a paragraph.
 
-To learn more about the Rhai syntax itself, you can refer to their [documentation](https://rhai.rs/book/ref/index.html).
+```html label:"shortcodes/Byline.rhai"
+fn template(context, props, content) {
+  let author = if "author" in props {
+    props.author
+  } else {
+    "the team"
+  };
+  component {
+    <p class="byline">By {author}</p>
+  }
+}
+```
 
-<Note>
-    A big thank you to [@schungx](https://github.com/schungx) from the Rhai team for helping us with implementing the Rhai components in Poet!
-</Note>
+## Call the component
+
+Place either call on its own line in Markdown, or inside a layout’s `component` block.
+
+```markdown
+<Byline />
+
+<Byline author="Ada" />
+```
+
+The first prints “By the team”. The second prints “By Ada”. Use braces for expressions and quotes for literal attributes. For browser interactions such as the copy buttons on this page, [load a script](static-site-generator/references/managing-assets).
+
+If you already use React, compare [Poet’s syntax with JSX](templating-engine/poet-and-jsx-differences).

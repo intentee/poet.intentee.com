@@ -1,34 +1,46 @@
 +++
-description = "Generate static HTML files from your Poet project for deployment to any hosting provider."
+title = "Publish a site"
+description = "Generate static HTML for a web host or serve a packaged site with MCP."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
-title = "Generating static pages"
 
 [[collection]]
 name = "docs"
-after = "static-site-generator/deployments/index"
 parent = "static-site-generator/deployments/index"
-
-[[collection]]
-name = "create_content"
 +++
 
-When you're ready to deploy your site, use the `make static-pages` command to generate static HTML files:
+A static host needs only the finished files. To serve the same content to an MCP client, keep a Poet process running as well.
+
+## Generate HTML
+
+From the [field notes project](static-site-generator/starting-out/create-your-first-page), run this command. Replace the example address with the URL where visitors will find your site.
+
 ```bash
-poet make static-pages <source_directory> --output-directory <output_dir> --public-path <base_url>
+poet make static-pages . --output-directory public --public-path "https://example.com/"
 ```
 
-For example:
+The dot selects the project in the current directory. Poet writes `public/index.html` and, if you added the About page, `public/about/index.html`. Upload the **contents** of `public/` to your host. Use a fresh output directory for releases so old files cannot survive a page removal.
+
+The public path must include the final slash and any project prefix, such as `https://example.com/notes/`. Open the generated HTML and check a link before uploading. You can also add `--sitemap` to generate a sitemap.
+
+## Include assets
+
+If the layout uses `context.assets`, run your asset build first. Poet reads `esbuild-meta.json` and copies the bundled assets into the output directory. It does not compile CSS or TypeScript itself. For this documentation project, `make public` runs both steps.
+
+For a preview on your machine, generate a separate directory and serve it at the matching address.
+
 ```bash
-poet make static-pages . --output-directory ./public --public-path "https://example.com/"
+poet make static-pages . --output-directory preview --public-path http://127.0.0.1:8080/
+python3 -m http.server 8080 --bind 127.0.0.1 --directory preview
 ```
 
-## Parameters
+## Serve a packaged site with MCP
 
-- `&lt;source_directory&gt;` - the path to your Poet project (use `.` for the current directory). This directory must already exist.
-- `--output-directory` - where to write the generated HTML files. This directory will be created if it doesn't exist.
-- `--public-path` - the base URL path for your site 
+For local development use [watch mode](#mcp). To run a separate copy on Linux, first build your assets. In Poet 0.8.0 the AppDir command expects `esbuild-meta.json`, even for a site with no bundled assets. Use a project with an asset build, such as this documentation site.
 
-## What gets generated
+```bash
+poet make app-dir . --name notes --title "Field notes" --version 1.0.0 --output-directory build
+poet serve build/notes.AppDir --app-name notes --public-path http://127.0.0.1:8070/
+```
 
-The command compiles your shortcodes, processes all markdown content, and outputs static HTML files along with your assets. The output folder is self-contained and can be deployed to any static hosting provider.
+Use the same name for both commands. The server defaults to `127.0.0.1:8070`. Open the site there or connect a local MCP client to `http://127.0.0.1:8070/mcp/streamable`. Rebuild the package after changing the source.

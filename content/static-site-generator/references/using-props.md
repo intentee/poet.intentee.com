@@ -1,124 +1,62 @@
 +++
-description = "Pass data to components using props for customization, including front matter props that cascade through layouts."
+title = "Using props"
+description = "Pass attributes to shortcodes and use front matter to show a video on one page."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
-title = "Using props"
 
 [props]
-always_show_cat = true
+show_video = true
 
 [[collection]]
 name = "docs"
-after = "static-site-generator/references/managing-assets"
 parent = "static-site-generator/references/index"
-
-[[collection]]
-name = "create_content"
+after = "static-site-generator/references/shortcodes"
 +++
 
-Props are data you pass to components to customize how they look and behave. 
+Props are named values for a particular component call. The page context stays the same as you nest components. Their props can differ.
 
-In Poet, props work just like in React - you pass them as attributes when using a component, and access them through the `props` parameter in your template function.
-
-Below you will find a practical example of using props in Poet.
-
-## Example: A note component with props
-
-Here's a note component that uses props to customize its styling:
-
-```html label:"rhai"
-fn template(context, props, content) {
-  component {
-    <div
-      class={if "type" in props {
-        `formatted-text__note formatted-text__note--${props.type}`
-      } else {
-        "formatted-text__note"
-      }}
-    >
-      {content}
-    </div>
-  }
-}
-```
-
-## Using the component with props
-
-You can use this component in your markdown or other shortcodes by passing props as attributes. 
-
-Here's a markdown file example:
+## Pass an attribute
 
 ```markdown
-<Note>
-  This is a basic note.
-</Note>
-
-<Note type="warning">
-  This is a warning note with different styling.
-</Note>
-
-<Note type="error">
-  This is an error note.
-</Note>
+<Byline author="Ada" />
 ```
 
-The `type` prop gets passed to the component and determines which CSS class is applied, allowing you to create different visual variants of the same component.
+The [Byline component](templating-engine/what-are-rhai-components) receives `"Ada"` as `props.author`. Use `"author" in props` to check for an optional attribute before reading it. For a Boolean, write `visible={true}`. The string `"false"` is still a string.
 
-## Example: using props in front matter
+## Pass values from a page
 
-As you probably noticed, there's a cat at the bottom of this page. 🐈‍⬛ 😊
+We use the same layout for every page in the documentation. How do we show a video at the bottom of just this page?
 
-This cat is actually another example of using props in Poet, this time in the front matter, to apply the cat only to this particular "Using props" page. Let's take a look at how it works.
+We set `show_video` in this page’s front matter. Here’s a shorter version of the header, including the collection our layout uses.
 
-The way the prop is used is that it is trickled down from the front matter of the particular markdown page where we want to show the cat, to the layout of that page, and finally to the layout that actually contains the cat video element.
-
-In the front matter, we define a `props` table with a property called `always_show_cat` set to `true`:
-
-```toml
+```markdown
 +++
-layout = "LayoutDocumentationPage"
-primary_collection = "docs"
 title = "Using props"
+description = "Show a video on this page."
+layout = "LayoutDocumentationPage"
 
 [props]
-always_show_cat = true
+show_video = true
 
 [[collection]]
 name = "docs"
-after = "static-site-generator/references/managing-assets"
-parent = "static-site-generator/references/index"
-
-[[collection]]
-name = "create_content"
 +++
 ```
 
-This prop is then passed to the layout used by this page (`LayoutDocumentationPage`). 
+The selected layout receives `props.show_video`. The same value is available via `context.front_matter.props.show_video`. To pass a setting to a child, write it as an attribute, for example `&lt;Player visible={props.show_video} /&gt;` if you have defined a Player component.
 
-Next, in the `LayoutDocumentationPage` we pass it down to its parent layout:
+## Inspect the result
 
-``` html label:"rhai"
-<LayoutMinimal always_show_cat={"always_show_cat" in props && props.always_show_cat}>
+This is the condition in the documentation layout. The example uses this site’s video asset and leaves out its poster.
+
+```html label:"Inside the layout’s component block"
+{if "show_video" in props && props.show_video {
+  component {
+    <video controls muted playsinline preload="none">
+      <source src={context.assets.file("resources/media/cat.webm")} type="video/webm">
+    </video>
+  }
+}}
 ```
 
-And finally, we use this prop in the parent `LayoutMinimal` of the documentation page in the following way:
-
-```html label:"rhai"
-<video
-  autoplay
-  class={if "always_show_cat" in props && props.always_show_cat {
-    "page-cat page-cat--always-visible"
-  } else {
-    "page-cat"
-  }}
-  data-poet-permanent
-  disablepictureinpicture
-  loop
-  muted
-  playsinline
->
-  <source src={context.assets.file("resources/media/cat.webm")} type="video/webm">
-</video>
-```
-
-The prop in the `LayoutMinimal` is used to conditionally apply a CSS class to the cat video element. Finally, we use this class in the CSS file to control the visibility of the cat, making it always visible when `always_show_cat` is `true`.
+On this page, `show_video` is true, so you should see the player below. If you omit the flag or set it to false, the layout skips the player.

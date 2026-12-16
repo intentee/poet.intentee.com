@@ -1,49 +1,19 @@
 :root {
-  --color-body-background: #ffffff;
-  --color-body-font: #222;
-  --color-border: black;
-  --color-highlight: skyblue;
-  --color-link-text-decoration: inherit;
-  --color-note-background: #ffffdd;
-  --color-scrollbar: #e5e3e1;
-  --color-scrollbar-hover: var(--color-highlight);
-  --color-separator: #e5e3e1;
-  --duration-transition-hover: 100ms;
-  --font-family-body: "Inter", sans-serif;
-  --font-family-monospace: "Noto Sans Mono", monospace;
-  --font-family-serif: "Instrument Serif", serif;
-  --height-documentation-navigation: 50px;
-  --height-page-navigation: 54px;
-  --height-page-footer: 100px;
-  --height-scrollbar: 8px;
-  --line-height-base: 1.5;
-  --max-width-page-content: 2560px;
-  --spacing-2x: calc(2 * var(--spacing-base));
-  --spacing-base: 16px;
-  --spacing-half: calc(0.5 * var(--spacing-base));
-  --spacing-base-plus-half: calc(1.5 * var(--spacing-base));
-  --spacing-quarter: calc(0.25 * var(--spacing-base));
-  --width-scrollbar: 6px;
-
-  --z-index-text-decoration: 1;
-  --z-index-related-pages: 2;
-  --z-index-primary-navigation: 3;
-  --z-index-primary-navigation-dropdown: 4;
-  --z-index-modal: 5;
-  --z-index-cat: 6;
-
-  @media (max-width: 1650px) {
-    --font-size-h1: 32px;
-    --font-size-h2: 20px;
-    --font-size-h3: 15px;
-    --font-size-base: 13px;
-    --font-size-small: 11px;
-  }
-  @media (min-width: 1650px) {
-    --font-size-h1: 38px;
-    --font-size-h2: 24px;
-    --font-size-h3: 17px;
-    --font-size-base: 15px;
-    --font-size-small: 13px;
-  }
+  --ink: #27212b;
+  --accent: #633879;
+  --paper: #fffcf6;
+  --tint: #f0e9f4;
+  --muted: #655c69;
+  --rule: #e0d9e2;
+  --display: "Instrument Serif", Georgia, serif;
+  --mono: "Noto Sans Mono", monospace;
+  --gutter: clamp(1.1rem, 5vw, 5rem);
+  --width: 75rem;
+  font:
+    100%/1.65 Inter,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-padding-top: 2rem;
+  scrollbar-gutter: stable;
 }

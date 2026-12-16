@@ -1,138 +1,73 @@
-fn render_heading(context, heading) {
+fn menu_item(context, node, level, nested) {
+  let page = node.reference;
+  let title = page.front_matter.title;
   component {
-    <a
-      class="documentation-page__toc__link-list__link"
-      href={`#${heading.id}`}
-    >
-      {heading.content}
-    </a>
-  }
-}
-
-fn render_menu(context, node, level, nested) {
-  component {
-    <div class={`documentation-page__menu__section documentation-page__menu__section--level-${level}`}>
-      {switch level {
-        0 => component {
-          <div class="documentation-page__menu__section__title">
-            {node.reference.front_matter.title}
-          </div>
-          <div class="documentation-page__menu__section__content">
-            {nested}
-          </div>
-        },
-        _ => if node.reference.front_matter.render {
-          component {
-            <a
-              class={clsx(#{
-                "documentation-page__menu__link": true,
-                "documentation-page__menu__link--active": context.is_current_page(node.reference.basename),
-              })}
-              href={context.link_to(node.reference.basename)}
-            >
-              {node.reference.front_matter.title}
-            </a>
-            <div class="documentation-page__menu__section__content">
-              {nested}
-            </div>
-          }
-        } else {
-          component {
-            <div class="documentation-page__menu__section__title">
-              {node.reference.front_matter.title}
-            </div>
-            <div class="documentation-page__menu__section__content">
-              {nested}
-            </div>
-          }
-        }
+    <div class="branch">
+      {if !page.front_matter.render {
+        component { <strong>{title}</strong> }
+      } else if context.is_current_page(page.basename) {
+        component { <a href={page.canonical_link} aria-current="page" class="current">{title}</a> }
+      } else {
+        component { <a href={page.canonical_link}>{title}</a> }
       }}
+      {nested}
     </div>
   }
 }
 
+fn section_link(heading) {
+  component { <a href={"#" + heading.id}>{heading.content}</a> }
+}
+
 fn template(context, props, content) {
   context.assets.add("resources/css/layout-documentation-page.css");
-  // context.speculation.next(context.collection("documentation_pages").hierarchy.next_after(context.basename));
-
-  let menu_hierarchy = context.primary_collection.hierarchy;
-
+  let tree = context.primary_collection.hierarchy;
+  let prev = tree.before(context.reference.basename);
+  let next = tree.after(context.reference.basename);
+  let sections = context.table_of_contents.headings.filter(|h| h.depth == 2);
   component {
-    <LayoutMinimal always_show_cat={"always_show_cat" in props && props.always_show_cat}>
-      <div class="documentation-page">
-        <div class="documentation-page__menu">
-          <input id="documentation-page-menu-toggle" type="checkbox">
-          <label
-            class="documentation-page__menu__title"
-            for="documentation-page-menu-toggle"
-          >{switch context.primary_collection.name {
-            // _ => error(`Collection not handled: "${context.primary_collection.name}"`),
-            _ => "Menu",
-          }}</label>
-          <div class="documentation-page__menu__content">
-            {render_hierarchy(
-              menu_hierarchy,
-              render_menu.curry(context)
-            )}
+    <LayoutMinimal>
+      <div class="docs wrap">
+        <nav class="chapters" aria-label="Documentation">
+          <input type="checkbox" id="browse" aria-controls="chapters">
+          <label for="browse">Browse documentation</label>
+          <div class="tree" id="chapters">
+            {render_hierarchy(tree, menu_item.curry(context))}
           </div>
-        </div>
-        <nav class="documentation-page__toc">
-          <div class={clsx(#{
-            "documentation-page__toc__content": true,
-            "documentation-page__toc__content--empty": context.table_of_contents.headings.is_empty(),
-          })}>{if !context.table_of_contents.headings.is_empty() {
-            component {
-              <div class="documentation-page__toc__title">
-                On this page
-              </div>
-              <div class="documentation-page__toc__link-list">{
-                context
-                  .table_of_contents
-                  .headings
-                  .filter(|heading| heading.depth == 2)
-                  .map(render_heading.curry(context))
-              }</div>
-            }
-          }}</div>
         </nav>
-        <div class="documentation-page__content">
-          <div class="formatted-text">
-            <h1>
-              {context.front_matter.title}
-            </h1>
-            {content}
-          </div>
-          <div class="documentation-page__related-pages">
-            {
-              let prev = menu_hierarchy.before(context.reference.basename);
-
-              if has(prev) {
-                component {
-                  <a
-                    class="documentation-page__related-pages__link documentation-page__related-pages__link--prev"
-                    href={prev.canonical_link}
-                  >
-                    <span class="documentation-page__related-pages__link__text">{prev.front_matter.title}</span>
-                  </a>
-                }
-              }
+        <div class="contents">
+          {if !sections.is_empty() {
+            component {
+              <nav aria-label="On this page">
+                <strong>On this page</strong>
+                {sections.map(section_link)}
+              </nav>
             }
-            {
-              let next = menu_hierarchy.after(context.reference.basename);
-
-              if has(next) {
-                component {
-                  <a
-                    class="documentation-page__related-pages__link documentation-page__related-pages__link--next"
-                    href={next.canonical_link}
-                  >
-                    <span class="documentation-page__related-pages__link__text">{next.front_matter.title}</span>
-                  </a>
-                }
-              }
-            }
-          </div>
+          }}
         </div>
+        <article>
+          <div class="prose">
+            <h1>{context.front_matter.title}</h1>
+            {content}
+            {if "show_video" in props && props.show_video {
+              component {
+                <video class="original" controls muted playsinline preload="none" data-poet-permanent
+                  aria-label="A black cat looking around"
+                  poster={context.assets.file("resources/media/press/portrait.webp")}>
+                  <source src={context.assets.file("resources/media/cat.webm")} type="video/webm">
+                </video>
+              }
+            }}
+          </div>
+          <nav class="pager" aria-label="Reading order">
+            {if has(prev) {
+              component { <a rel="prev" href={prev.canonical_link}><small>← Previous</small>{prev.front_matter.title}</a> }
+            }}
+            {if has(next) {
+              component { <a rel="next" href={next.canonical_link}><small>Next →</small>{next.front_matter.title}</a> }
+            }}
+          </nav>
+        </article>
       </div>
     </LayoutMinimal>
   }

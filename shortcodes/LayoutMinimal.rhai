@@ -1,196 +1,61 @@
 fn template(context, props, content) {
   context.assets.add("resources/css/layout-minimal.css");
-
+  context.assets.add("resources/ts/global-site.ts");
   if context.is_watching {
     context.assets.add("resources/ts/global-live-reload.ts");
   }
-
+  let title = context.front_matter.title + " · Poet";
+  let icon = context.assets.file("resources/media/favicon.svg");
   component {
     <!DOCTYPE html>
     <html lang="en">
       <head>
-        <link rel="canonical" href={context.reference.canonical_link}>
-        <link rel="icon" href={context.assets.file("resources/media/favicon.svg")}>
-        <link rel="preload" href={context.assets.file("resources/media/cat.webm")} as="video">
-
         <meta charset="UTF-8">
-        <meta name="turbo-refresh-method" content="morph">
-        <meta name="turbo-refresh-scroll" content="preserve">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-
-        {if !context.front_matter.description.is_empty() {
-          component {
-            <meta name="description" content={context.front_matter.description}>
-          }
+        <title>{title}</title>
+        <meta name="description" content={context.front_matter.description}>
+        <link rel="canonical" href={context.reference.canonical_link}>
+        <link rel="icon" href={icon}>
+        <meta name="theme-color" content="#fffcf6">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content={title}>
+        <meta property="og:url" content={context.reference.canonical_link}>
+        <meta property="og:description" content={context.front_matter.description}>
+        <meta property="og:image" content={context.assets.file("resources/media/press/share.png")}>
+        <meta property="og:image:alt" content="A black cat beside a typewriter, a manuscript and a print of Turner’s Lake of Zug.">
+        <meta name="twitter:card" content="summary_large_image">
+        {if context.is_current_page("404") {
+          component { <meta name="robots" content="noindex"> }
         }}
-
-        <title>{
-          let base_title = "Poet";
-
-          if context.front_matter.title.is_empty() {
-            base_title
-          } else {
-            `${context.front_matter.title} - ${base_title}`
-          }
-        }</title>
         {context.assets.render()}
       </head>
       <body>
-        <video
-          autoplay
-          class={if "always_show_cat" in props && props.always_show_cat {
-            "page-cat page-cat--always-visible"
-          } else {
-            "page-cat"
-          }}
-          data-poet-permanent
-          disablepictureinpicture
-          loop
-          muted
-          playsinline
-        >
-          <source src={context.assets.file("resources/media/cat.webm")} type="video/webm">
-        </video>
-        <div class="page">
-          <nav class="page-navigation">
-            <div class="page-navigation__track">
-              <a class="page-navigation__link page-navigation__link--site-name" href={context.link_to("index")}>
-                Poet
-              </a>
-              <div class="page-navigation__dropdowns">
-                <LayoutMinimalDropdown
-                  collection="create_content"
-                  href={context.link_to("#static-site-generator-initial-page")}
-                  label="Create content"
-                >
-                  <a
-                    href={context.link_to("#static-site-generator-initial-page")}
-                    class={clsx(#{
-                      "page-navigation__link": true,
-                      "page-navigation__link--dropdown": true,
-                    })}
-                  >
-                    Static Site Generator
-                  </a>
-                  <a
-                    href={context.link_to("#templating-engine-initial-page")}
-                    class={clsx(#{
-                      "page-navigation__link": true,
-                      "page-navigation__link--dropdown": true,
-                    })}
-                  >
-                    Templating Engine
-                  </a>
-                  {/* <a
-                    href={context.link_to("#consistency-guard-initial-page")}
-                    class={clsx(#{
-                      "page-navigation__link": true,
-                      "page-navigation__link--dropdown": true,
-                      "section-create-content": true,
-                    })}
-                  >
-                    Consistency Guard
-                  </a>*/}
-                </LayoutMinimalDropdown>
-                {/* <LayoutMinimalDropdown
-                  collection="leverage_content"
-                  href={context.link_to("#mcp-initial-page")}
-                  label="Leverage content"
-                >
-                  <a
-                    href={context.link_to("#mcp-initial-page")}
-                    class={clsx(#{
-                      "page-navigation__link": true,
-                      "page-navigation__link--dropdown": true,
-                    })}
-                  >
-                    Model Context Protocol
-                  </a>
-                  <a
-                    href={context.link_to("#rag-initial-page")}
-                    class={clsx(#{
-                      "page-navigation__link": true,
-                      "page-navigation__link--dropdown": true,
-                    })}
-                  >
-                    RAG
-                  </a>
-                  <a
-                    href={context.link_to("#llm-seo-initial-page")}
-                    class={clsx(#{
-                      "page-navigation__link": true,
-                      "page-navigation__link--dropdown": true,
-                    })}
-                  >
-                    LLM SEO
-                  </a>
-                </LayoutMinimalDropdown>*/}
-                {/* <LayoutMinimalDropdown
-                  collection="analyze_content"
-                  href={context.link_to("#nlp-initial-page")}
-                  label="Analyze content"
-                >
-                  <a
-                    href={context.link_to("#nlp-initial-page")}
-                    class={clsx(#{
-                      "page-navigation__link": true,
-                      "page-navigation__link--dropdown": true,
-                    })}
-                  >
-                    Natural Language Processing
-                  </a>
-                </LayoutMinimalDropdown>*/}
-              </div>
-            </div>
-            <a
-              class="page-navigation__link"
-              href="https://github.com/intentee/poet"
-              target="_blank"
-            >
-              <img alt="GitHub" src={context.assets.file("resources/media/logo-github.svg")}>
+        <a class="skip" href="#main">Skip to content</a>
+        <header class="masthead">
+          <nav class="wrap" aria-label="Main">
+            <a class="wordmark" href={context.link_to("index")}>
+              <img src={icon} width="34" height="34" alt="">Poet
+            </a>
+            <a href={context.link_to("#static-site-generator-initial-page")}>Docs</a>
+            <a href={context.link_to("#mcp")}>MCP</a>
+            <a href="https://github.com/intentee/poet" class="github">
+              <img src={context.assets.file("resources/media/logo-github.svg")} width="19" height="19" alt="">GitHub <span aria-hidden="true">↗</span>
             </a>
           </nav>
-          <main class="page-main">
-            {content}
-          </main>
-          <footer class="page-footer">
-            <p>
-              Made with ❤️ by <a href="https://intentee.com" target="_blank">Intentee</a> and contributors.
-            </p>
-            <div class="page-footer__links">
-              <a
-                href="https://bsky.app/profile/intentee.bsky.social"
-                target="_blank"
-              >
-                <img alt="Bluesky" src={context.assets.file("resources/media/logo-bluesky.svg")}>
-              </a>
-              <a
-                href="https://discord.gg/92x3Z8a4gj"
-                target="_blank"
-              >
-                <img alt="Discord" src={context.assets.file("resources/media/logo-discord.svg")}>
-              </a>
-              <a
-                href="https://www.linkedin.com/company/intentee"
-                target="_blank"
-              >
-                <img alt="LinkedIn" src={context.assets.file("resources/media/logo-linkedin.svg")}>
-              </a>
-              <a
-                href="https://x.com/intentee"
-                target="_blank"
-              >
-                <img alt="X" src={context.assets.file("resources/media/logo-x.svg")}>
-              </a>
-              <a
-                href="https://www.youtube.com/@intentee"
-                target="_blank"
-              >
-                <img alt="YoutTube" src={context.assets.file("resources/media/logo-yt.svg")}>
-              </a>
-            </div>
-          </footer>
-        </div>
+        </header>
+        <main id="main">{content}</main>
+        <footer class="wrap colophon">
+          <span>Published with Poet.</span>
+          <div class="elsewhere">
+            <a href="https://intentee.com/">Intentee</a>
+            <a href="https://discord.gg/92x3Z8a4gj">Discord</a>
+            <a href="https://github.com/intentee/poet">GitHub</a>
+            <a href="https://bsky.app/profile/intentee.bsky.social">Bluesky</a>
+            <a href="https://www.linkedin.com/company/intentee">LinkedIn</a>
+            <a href="https://x.com/intentee">X</a>
+            <a href="https://www.youtube.com/@intentee">YouTube</a>
+          </div>
+        </footer>
       </body>
     </html>
   }
