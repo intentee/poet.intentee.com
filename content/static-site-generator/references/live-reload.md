@@ -1,45 +1,59 @@
 +++
-title = "Live reload"
-description = "Refresh the browser after a successful development build and preserve selected elements."
+description = "Add and render a live reload script to automatically refresh the browser when you make changes to your files. Exclude specific content from being reloaded."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
+title = "Live reload"
 
 [[collection]]
 name = "docs"
+after = "static-site-generator/references/using-props"
 parent = "static-site-generator/references/index"
-after = "static-site-generator/references/managing-assets"
+
+[[collection]]
+name = "create_content"
 +++
 
-The `poet watch` server rebuilds your pages. Automatic browser updates also need a client script. With the [Jarmuz preset](static-site-generator/references/where-to-put-css-js-assets) installed, create this script.
+Poet's templates ([template minimal](https://github.com/intentee/poet-template-minimal) or [template docs](https://github.com/intentee/poet-template-docs)) come with a live reload script that automatically refreshes your browser when you make changes to your files:
 
-```js label:"resources/ts/global-live-reload.mjs"
+```js label:"typescript"
 import { liveReload } from "jarmuz-preset-poet/live-reload";
 
-liveReload(({ morphDocument, updatedHTMLWithoutDoctype }) => {
+liveReload(function ({ morphDocument, updatedHTMLWithoutDoctype }) {
   morphDocument(updatedHTMLWithoutDoctype);
 });
 ```
 
-## Load the script while watching
+This script is based on [Jarmuz](https://github.com/intentee/jarmuz), a project building tool created by our team.
 
-Put this condition inside the layout’s `template` function, before the `component` block. The layout must also include `{context.assets.render()}` in the head.
 
-```html
-if context.is_watching {
-  context.assets.add("resources/ts/global-live-reload.mjs");
+## Using the live reload script in your layout
+
+Poet never adds any code without you explicitly asking for it. To use the live reload script, you need to add it to your layout file using the `context.assets.add()` function and then render it using the `context.assets.render()` function.
+
+If you're using one of our templates, the live reload script is already added and rendered in the `MinimalLayout` file:
+
+```html label:"rhai"
+fn template(context, props, content) {
+
+  if context.is_watching {
+    context.assets.add("resources/ts/global-live-reload.mjs");
+  }
+
+  component {
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        {context.assets.render()}
+      </head>
+    </html>
+  }
 }
 ```
 
-Run `make watch` in a template project. Edit a sentence and save. The browser should display the change without a manual refresh. If a template already loads a client, keep just one. In a static build, `context.is_watching` is false.
+## Excluding content from being reloaded
 
-## Keep an element in place
+If you want part of your page to be excluded from being reloaded, you can add the `data-poet-permanent` attribute to your HTML tags. Any element with this attribute will persist during live reloading, along with all of its content.
 
-The preset’s `morphDocument` skips an existing element marked `data-poet-permanent`. Give the element a stable position in the markup. This can preserve a playing video during a text edit.
+## Custom live reload implementation
 
-```html
-<video controls data-poet-permanent>
-  <source src={context.assets.file("resources/media/cat.webm")} type="video/webm">
-</video>
-```
-
-The attribute is interpreted by the client script. A full browser refresh still replaces the document. For controls that need to run again after an update, listen for `poet:live-reloaded` on `document`.
+You can also implement your own live reload script and use it similarly to the one provided in our templates.

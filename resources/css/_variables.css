@@ -5,6 +5,7 @@
   --tint: #f0e9f4;
   --muted: #655c69;
   --rule: #e0d9e2;
+  --flow: 1.25rem;
   --display: "Instrument Serif", Georgia, serif;
   --mono: "Noto Sans Mono", monospace;
   --gutter: clamp(1.1rem, 5vw, 5rem);

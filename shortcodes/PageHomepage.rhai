@@ -3,6 +3,7 @@ fn template(context, props, content) {
   component {
     <LayoutMinimal>
       <div class="wrap homepage">{content}</div>
+      {"<!--\n    /\\_/\\\n   ( o.o )\n    > ^ <\n-->"}
     </LayoutMinimal>
   }
 }

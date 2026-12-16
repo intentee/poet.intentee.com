@@ -1,26 +1,37 @@
 .prose {
-  line-height: 1.78;
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 .prose > * + *,
 .note p + p {
-  margin-top: 1.25rem;
+  margin-top: var(--flow);
 }
-.prose h1 {
-  margin-bottom: 1.75rem;
+.prose > h1 + * {
+  margin-top: 1.5rem;
 }
-.prose h2 {
-  margin-top: 2.75rem;
+.prose > h2 {
+  margin-top: 3rem;
 }
-.prose h3 {
+.prose > h3 {
   margin-top: 2rem;
+}
+.prose > :is(h2, h3) + * {
+  margin-top: 1rem;
+}
+.prose > :is(pre, figure, aside, video),
+.prose > :is(pre, figure, aside, video) + :not(h2, h3) {
+  margin-top: 1.5rem;
+}
+.prose :is(p, li),
+.homepage p {
+  text-wrap: pretty;
 }
 .prose ul,
 .prose ol {
   padding-left: 1.4rem;
 }
 .prose li + li {
-  margin-top: 0.55rem;
+  margin-top: 0.75rem;
 }
 .prose li::marker {
   color: var(--accent);
@@ -36,7 +47,7 @@
 .prose figcaption {
   color: var(--muted);
   font-size: 0.9rem;
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
 }
 .note {
   display: flex;
@@ -60,7 +71,6 @@
   overflow-wrap: anywhere;
 }
 pre.code {
-  position: relative;
   min-width: 0;
   background: #f7f4f3;
   color: var(--ink);
@@ -74,12 +84,11 @@ pre.code {
 pre.code::before {
   content: attr(data-lang);
   display: block;
-  padding: 0.65rem 5.5rem 0.65rem 1rem;
-  min-height: 2.65rem;
+  padding: 0.75rem 1.25rem;
   color: var(--muted);
   border-bottom: 1px solid var(--rule);
-  font-size: 0.8rem;
-  line-height: 1.6;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -88,23 +97,16 @@ pre.code[data-meta-label]::before {
 }
 pre.code code {
   display: block;
-  padding: 1rem;
+  padding: 1.25rem;
   overflow-x: auto;
   white-space: pre;
 }
-pre.code button {
-  position: absolute;
-  top: 0.22rem;
-  right: 0.3rem;
-  background: inherit;
-  color: var(--accent);
-  padding: 0.36rem 0.6rem;
-  border: 0;
-  font-size: 0.8rem;
-}
-pre.code button:hover {
-  text-decoration: underline;
-}
 pre.code :focus-visible {
   outline-offset: -3px;
+}
+@media (width <= 570px) {
+  pre.code::before,
+  pre.code code {
+    padding-inline: 1rem;
+  }
 }

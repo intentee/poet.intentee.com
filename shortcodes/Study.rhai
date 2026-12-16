@@ -1,19 +1,32 @@
 fn template(context, props, content) {
-  let dir = "resources/media/press/";
-  let small = context.assets.file(dir + "desk-640.webp");
-  let large = context.assets.file(dir + "desk-1200.webp");
+  let desk = context.assets.file("resources/media/press/desk-592.avif");
+  let deskMedium = context.assets.file("resources/media/press/desk-920.avif");
+  let deskLarge = context.assets.file("resources/media/press/desk-1200.avif");
+  let painting = context.assets.file("resources/media/press/zug-352.avif");
+  let paintingLarge = context.assets.file("resources/media/press/zug-760.avif");
+  let paper = context.assets.file("resources/media/press/manuscript-464.avif");
+  let paperLarge = context.assets.file("resources/media/press/manuscript-1000.avif");
+  let cat = context.assets.file("resources/media/press/cat-352.avif");
+  let catLarge = context.assets.file("resources/media/press/cat-825.avif");
   component {
     <div class="study">
       <img class="desk" width="1200" height="832" fetchpriority="high"
-        src={small} srcset={`${small} 640w, ${large} 1200w`}
-        sizes="(max-width: 800px) 94vw, (max-width: 1350px) 46vw, 620px"
+        src={desk} srcset={`${desk} 592w, ${deskMedium} 920w, ${deskLarge} 1200w`}
+        sizes="(max-width: 800px) min(80vw, 492px), min(43vw, 565px)"
         alt="A typewriter and a stack of papers under a desk lamp." />
-      <img class="painting" src={context.assets.file(dir + "zug.webp")} alt="The Lake of Zug by J. M. W. Turner." width="760" height="495" />
-      <img class="manuscript" src={context.assets.file(dir + "manuscript.webp")} alt="" width="1000" height="1356" />
-      <button class="editor" type="button" aria-label="Ask for approval" aria-pressed="false" disabled>
-        <img src={context.assets.file(dir + "cat.webp")} width="825" height="756" alt="Our black cat looking down at the manuscript." />
-      </button>
-      <span class="stamp" aria-live="polite"></span>
+      <img class="painting" width="760" height="495"
+        src={painting} srcset={`${painting} 352w, ${paintingLarge} 760w`}
+        sizes="(max-width: 800px) min(47vw, 287px), min(25vw, 330px)"
+        alt="The Lake of Zug by J. M. W. Turner." />
+      <img class="manuscript" width="1000" height="239"
+        src={paper} srcset={`${paper} 464w, ${paperLarge} 1000w`}
+        sizes="(max-width: 800px) min(60vw, 369px), min(32vw, 424px)" alt="" />
+      <div class="portrait">
+        <img width="825" height="756"
+          src={cat} srcset={`${cat} 352w, ${catLarge} 825w`}
+          sizes="(max-width: 800px) min(47.2vw, 292px), min(25.2vw, 336px)"
+          alt="Our black cat looking down at the manuscript." />
+      </div>
     </div>
   }
 }

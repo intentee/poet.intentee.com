@@ -31,7 +31,7 @@
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.625rem;
 }
 .masthead a:hover {
   color: var(--accent);
@@ -41,6 +41,12 @@
   font: 2.65rem/1 var(--display);
   letter-spacing: -0.04em;
   margin-right: auto;
+}
+.page-cat {
+  width: min(100% - 2 * var(--gutter), 22rem);
+  margin: 0 auto 3rem;
+  aspect-ratio: 16/9;
+  background: var(--tint);
 }
 .colophon {
   display: flex;
@@ -84,7 +90,7 @@
     font-size: 2.1rem;
   }
   .wordmark img {
-    width: 1.65rem;
+    width: 2rem;
   }
 }
 @media (width <= 370px) {

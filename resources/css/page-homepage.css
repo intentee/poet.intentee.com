@@ -1,8 +1,15 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2")
+    format("woff2");
+  font-style: italic;
+  font-display: optional;
+}
 .homepage :is(h1, h2) {
   font-family: var(--display);
 }
 .homepage {
-  font-size: 1.075rem;
+  font-size: 1.0625rem;
 }
 .hero {
   display: grid;
@@ -29,7 +36,7 @@
   display: flex;
   gap: 0.875rem;
   flex-wrap: wrap;
-  margin-top: 1.8rem;
+  margin-top: 2rem;
 }
 .actions a {
   text-decoration: none;
@@ -83,19 +90,16 @@
   filter: brightness(1.14) contrast(1.12);
   box-shadow: 1px 3px 4px #38243733;
 }
-.editor {
+.portrait {
   position: absolute;
   width: 57%;
-  padding: 0;
-  background: none;
-  border: 0;
   bottom: -7%;
   right: -3%;
   transform: rotate(3deg);
   filter: drop-shadow(2px 4px 3px #24162966);
 }
 /* The white paper follows the cut edge of the photograph. */
-.editor img {
+.portrait img {
   width: 100%;
   padding-block: 2.4%;
   background: white;
@@ -128,30 +132,6 @@
     1% 8%
   );
 }
-.editor:focus-visible {
-  outline: 3px double var(--paper);
-  box-shadow: 0 0 0 6px var(--accent);
-}
-.editor:enabled:hover {
-  transform: translateY(-1.5%) rotate(2deg);
-}
-.stamp:not(:empty) {
-  position: absolute;
-  bottom: 17%;
-  left: 3%;
-  width: 46%;
-  text-align: center;
-  font: 700 clamp(0.85rem, 1.65vw, 1.5rem) / 1.25 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-  padding: 0.35em;
-  border: 5px double;
-  background: var(--paper);
-  transform: rotate(-12deg);
-  box-shadow: 0 3px 6px #0003;
-  pointer-events: none;
-}
 .homepage > section + section {
   border-top: 1px solid var(--ink);
   padding-block: clamp(3rem, 6vw, 5rem);
@@ -169,33 +149,26 @@
 .chapter > div {
   min-width: 0;
 }
-.chapter > div > p {
-  margin-top: 1.25rem;
+.chapter > div:first-child > * + * {
+  margin-top: var(--flow);
 }
 .chapter a {
   font-weight: 550;
-  font-size: 0.96rem;
+  font-size: 1rem;
 }
 .preview {
   border: 1px solid var(--rule);
   border-top: 0;
-  padding: 1.6rem;
+  padding: 1.5rem;
   background: #fffefa;
 }
-.preview > :first-child {
-  margin: 0;
-}
-.preview pre {
-  margin-top: 1rem;
+.preview > * + * {
+  margin-top: var(--flow);
 }
 .preview blockquote {
-  margin-top: 1rem;
   border-left: 2px solid var(--accent);
   padding-left: 1rem;
   font-style: italic;
-}
-.preview blockquote p {
-  margin: 0;
 }
 .example > pre {
   border-bottom-left-radius: 0;
@@ -230,10 +203,8 @@
 }
 .showcase img {
   width: 100%;
-  aspect-ratio: 1.65;
-  object-fit: cover;
-  margin-bottom: 0.8rem;
-  mix-blend-mode: multiply;
+  border: 1px solid var(--rule);
+  margin-bottom: 1rem;
 }
 @media (width <= 800px) {
   .hero,
@@ -277,6 +248,8 @@
     gap: 0.6rem;
   }
   .actions a {
+    flex: 1 0 auto;
+    text-align: center;
     font-size: 0.925rem;
     padding-inline: 0.75rem;
   }

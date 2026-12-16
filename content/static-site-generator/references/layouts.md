@@ -1,37 +1,18 @@
 +++
-title = "Layouts"
-description = "Select a page layout and pass rendered content through nested shortcodes."
+description = "Create layouts for your markdown pages using shortcodes."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
+title = "Layouts"
 
 [[collection]]
 name = "docs"
+after = "static-site-generator/references/shortcodes"
 parent = "static-site-generator/references/index"
-after = "static-site-generator/references/front-matter"
+
+[[collection]]
+name = "create_content"
 +++
 
-A layout is the shortcode Poet calls to wrap a Markdown page. The front matter value `layout = "PageAbout"` selects `shortcodes/PageAbout.rhai`.
+Poet's design principle is that everything is either a shortcode or a markdown page. There are no other moving parts like templates or sections. This means that layouts are implemented as shortcodes and are located in the `/shortcodes` directory with other reusable pieces of content.
 
-## Inputs and output
-
-- `context` describes the current page and project.
-- `props` contains the page’s `[props]` values for the selected layout.
-- `content` contains the rendered Markdown body.
-
-Return a `component` block. The outermost layout supplies the document structure, including the doctype, title, metadata and asset tags. See the [complete HTML layout](static-site-generator/starting-out/create-your-first-page).
-
-## Nested layouts
-
-```html label:"shortcodes/PageAbout.rhai"
-fn template(context, props, content) {
-  component {
-    <LayoutMinimal>
-      <article>{content}</article>
-    </LayoutMinimal>
-  }
-}
-```
-
-Here `PageAbout` receives the Markdown body. `LayoutMinimal` receives the rendered article as its own `content`. Both see the same page context. Pass any additional [props](static-site-generator/references/using-props) explicitly to the wrapper.
-
-If a page appears empty, check that each layer inserts `{content}` and that the outer layout actually renders a heading when you expect one.
+To learn more about shortcodes, check out the [Shortcodes](static-site-generator/references/shortcodes) article.

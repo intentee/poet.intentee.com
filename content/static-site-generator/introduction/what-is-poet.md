@@ -1,43 +1,32 @@
 +++
-title = "What is Poet?"
-description = "Build a site from Markdown, check links between pages and connect your project’s coding assistant to the same files over MCP."
-layout = "LayoutDocumentationPage"
 id = "static-site-generator-initial-page"
+description = "An overview of Poet, a static site generator with a custom JSX-like syntax based on the Rhai scripting language."
+layout = "LayoutDocumentationPage"
 primary_collection = "docs"
+title = "What is Poet?"
 
 [[collection]]
 name = "docs"
 parent = "static-site-generator/introduction/index"
+
+[[collection]]
+name = "create_content"
 +++
 
-Poet is an open-source static site generator written in Rust. It turns Markdown into HTML you can serve on any static host. As it builds the site, Poet checks [internal links](static-site-generator/building-blocks/internal-links), document IDs and the references that put your pages in order.
+Poet is a modern static site generator designed to provide interactivity to your content.
 
-Two guides can link to each other correctly and still give readers different instructions. You can [connect your coding assistant to Poet](#mcp) and ask it to compare the guides with each other and with the code in your project.
+It comes with a custom JSX-like syntax based on the [Rhai scripting language](https://rhai.rs/). This custom syntax has been optimized specifically for working well with content.
 
-We use Poet to build the documentation you’re reading. We also use it for [Intentee](https://intentee.com/), [Paddler](https://paddler.intentee.com/) and [Mist](https://mist.intentee.com/).
+Poet also comes with a built-in MCP server. You can [connect your AI assistant](#mcp) to it and ask it to cross-check your documentation.
 
-## How does it work?
+## Make your docs accessible in AI tools
 
-Let’s say you’d like to publish some notes from a trip to the lake. Here’s the first page we’ll build together.
+We'd like to make it easy to use the same content for your website, retrieval-augmented generation (RAG) and LLM SEO. You can read more about what we're working on in the [project README](https://github.com/intentee/poet#key-features).
 
-```markdown label:"content/index.md"
-+++
-title = "Field notes"
-description = "Observations from the lake."
-layout = "LayoutMinimal"
-+++
+## Who made this?
 
-The lake was **perfectly still** at dawn.
-```
+This is an open-source project originally started by [Intentee](https://intentee.com/).
 
-We call the part between the `+++` lines **front matter**. In this example, `layout` tells Poet to use `shortcodes/LayoutMinimal.rhai`. Poet renders the Markdown below the front matter and passes the result to that layout.
+## Why?
 
-A layout is a **shortcode**. You can also use shortcodes inside a page, for example to add a note or an interactive demo.
-
-## Where do I start?
-
-[Install Poet](#install), then [build this page from scratch](static-site-generator/starting-out/create-your-first-page). If you prefer a project with an asset pipeline, [start with a template](static-site-generator/starting-out/starting-out-with-a-template-project).
-
-## Can I use Poet with my AI assistant?
-
-Yes. Run `poet watch .` to start the built-in Model Context Protocol (MCP) server. Your assistant can then search and read the Markdown you’re editing. [Try comparing two pages](#mcp) that disagree about a default port.
+According to the [Stack Overflow Developer Survey](https://survey.stackoverflow.co/2025/stack-overflow#participation-and-feedback-so-dev-content), most developers prefer both interactive formats and long-form articles when learning new technologies. Why not provide both in one go?

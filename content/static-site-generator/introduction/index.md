@@ -1,10 +1,13 @@
 +++
-title = "Getting started"
-description = "Getting started in Poet."
+description = "Learn what Poet is and how to install it."
 layout = "LayoutDocumentationPage"
 render = false
-primary_collection = "docs"
+title = "Introduction"
 
 [[collection]]
 name = "docs"
+parent = "static-site-generator/index"
+
+[[collection]]
+name = "create_content"
 +++

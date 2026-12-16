@@ -12,7 +12,7 @@ body:has(.docs) {
   gap: clamp(2rem, 5vw, 5rem);
   justify-content: space-between;
   align-items: start;
-  padding-block: 3.2rem 5rem;
+  padding-block: 3.5rem 5rem;
 }
 .docs :is(h1, h2) {
   font-weight: 650;
@@ -23,7 +23,7 @@ body:has(.docs) {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
 }
 .docs h2 {
-  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  font-size: clamp(1.5rem, 2.2vw, 1.8rem);
 }
 .docs article {
   grid-area: article;
@@ -43,9 +43,9 @@ body:has(.docs) {
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  padding: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding: 0.25rem;
 }
 .chapters :focus-visible,
 .contents :focus-visible {
@@ -54,7 +54,7 @@ body:has(.docs) {
 .chapters strong,
 .contents strong {
   display: block;
-  font-size: 0.96rem;
+  font-size: 1rem;
   margin-bottom: 0.5rem;
   font-weight: 650;
 }
@@ -63,7 +63,7 @@ body:has(.docs) {
   display: block;
   text-decoration: none;
   color: var(--muted);
-  padding: 0.4rem 0.65rem;
+  padding: 0.5rem 0.75rem;
   border-left: 2px solid var(--rule);
 }
 .chapters a:hover,
@@ -77,8 +77,13 @@ body:has(.docs) {
   color: var(--accent);
   border-color: var(--accent);
 }
-.tree > .branch + .branch {
-  margin-top: 1.45rem;
+
+.branch + .branch:has(> strong) {
+  margin-top: 1.5rem;
+}
+.tree > .branch > strong {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
 }
 #browse,
 .chapters label {
@@ -99,16 +104,11 @@ body:has(.docs) {
 .pager small {
   display: block;
   color: var(--muted);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
 }
 .pager [rel="next"] {
   text-align: right;
   margin-left: auto;
-}
-.original {
-  width: min(100%, 22rem);
-  aspect-ratio: 16/9;
-  background: var(--tint);
 }
 @media (width < 1150px) {
   .docs {
@@ -167,7 +167,7 @@ body:has(.docs) {
     display: none;
   }
   .prose {
-    line-height: 1.68;
+    line-height: 1.7;
   }
   .pager {
     font-size: 0.92rem;

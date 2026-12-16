@@ -1,55 +1,26 @@
 +++
-title = "Code blocks"
-description = "Show source code in a page with language hints, labels and syntax highlighting."
+description = "Display code blocks in your markdown files."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
+title = "Code blocks"
 
 [[collection]]
 name = "docs"
-parent = "static-site-generator/starting-out/index"
+after = "static-site-generator/building-blocks/assets-images-files"
+parent = "static-site-generator/building-blocks/index"
+
+[[collection]]
+name = "create_content"
 +++
 
-Put three backticks on a line before and after the code. Include the language after the opening backticks. Poet leaves the code inside the fence as an example, so a reader can see a shortcode without running it.
+You can display code blocks in your markdown files using the standard markdown syntax for code blocks.
 
-When you mention an HTML tag in an inline code span, use `&amp;lt;` and `&amp;gt;` for the angle brackets. In a fenced block you can type the tag directly.
+To style the code block and highlight the syntax to your liking, use your own CSS styles.
 
-## Label a file
+Alternatively, if you like how code is highlighted in this documentation, you can use the styles we provide in the [poet-template-docs template repository](https://github.com/intentee/poet-template-docs) and get results similar to the example below:
 
-Copy this Markdown into the body of a page.
-
-````markdown
-```rust label:"src/main.rs"
+```rust
 fn main() {
     println!("Hello, Poet!");
 }
 ```
-````
-
-Here is the result on this site.
-
-```rust label:"src/main.rs"
-fn main() {
-    println!("Hello, Poet!");
-}
-```
-
-## Style the result
-
-Poet writes a `&lt;pre&gt;` with a nested `&lt;code&gt;`. The language becomes `data-lang` and the quoted label becomes `data-meta-label`. For recognized languages Poet adds spans that your CSS can color. Without a matching syntax, the code still appears as plain text.
-
-```css
-pre.code {
-  overflow-x: auto;
-}
-
-pre.code[data-meta-label]::before {
-  display: block;
-  content: attr(data-meta-label);
-}
-
-pre.code .string {
-  color: #633879;
-}
-```
-
-The copy button is part of this site’s layout. Your site can use the generated HTML without loading any JavaScript.

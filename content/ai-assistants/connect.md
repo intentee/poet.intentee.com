@@ -14,13 +14,15 @@ We’ll use two pages that disagree about a server’s default port. Poet lets y
 
 ## Start the server
 
-Use an existing Poet project or [build your first page](static-site-generator/starting-out/create-your-first-page) to get a working layout. In the directory containing `content/` and `shortcodes/`, run the following command and leave it running.
+If you're following along with the [minimal template](static-site-generator/starting-out/starting-out-with-a-template-project), you can keep `make watch` running. The MCP server is already there.
+
+If you're using your own project, run the following command in the directory containing `content/` and `shortcodes/`.
 
 ```bash
 poet watch .
 ```
 
-Open `http://127.0.0.1:8050/` in a browser to check the build. If you already have `make watch` running with Poet on that port, use the existing server.
+Open `http://127.0.0.1:8050/` in a browser to check the build.
 
 ## Connect a client
 
@@ -34,7 +36,7 @@ Your client needs to reach that address, call the `search` tool and read MCP res
 
 ## Cross-check two pages
 
-In the [field notes project](static-site-generator/starting-out/create-your-first-page), add these two files. If you use your own project, choose a layout that exists there. The ports in this example belong to a fictional application.
+Let's add two pages to the project. We'll use the same `LayoutMinimal` we used for [our first page](static-site-generator/starting-out/create-your-first-page). If you're using your own project, choose a layout that exists there.
 
 ```markdown label:"content/setup.md"
 +++
@@ -82,4 +84,4 @@ Check the address in the terminal and make sure you selected Streamable HTTP. Po
 
 ## What happens after publishing?
 
-Stopping `poet watch` stops the endpoint. Deploying [static files](static-site-generator/deployments/generating-static-pages) to GitHub Pages does not start a server. For a separate running instance, build an AppDir and use `poet serve` as described in the publishing guide.
+Stopping `poet watch` stops the endpoint. Deploying [static files](static-site-generator/deployments/generating-static-pages) to GitHub Pages does not start an MCP server. You can keep using the one on your machine.

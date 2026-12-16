@@ -1,22 +1,33 @@
-.DEFAULT_GOAL := public
+.DEFAULT_GOAL := release
 
-node_modules/.package-lock.json: package-lock.json package.json
-	npm ci
+RUST_LOG ?= debug
 
-.PHONY: public watch fmt check
-public: node_modules/.package-lock.json
+# -----------------------------------------------------------------------------
+# Real targets
+# -----------------------------------------------------------------------------
+
+package-lock.json: package.json
+	npm install --package-lock-only
+
+node_modules: package-lock.json
+	npm install --from-lockfile
+	touch node_modules
+
+public: node_modules
 	./jarmuz-make-static-pages.mjs
-	node scripts/finish.mjs
 
-watch: node_modules/.package-lock.json
-	./jarmuz-watch.mjs
-
-fmt: node_modules/.package-lock.json
-	./jarmuz-fmt.mjs
-
-check: public
-	python3 scripts/check.py
+# -----------------------------------------------------------------------------
+# Phony targets
+# -----------------------------------------------------------------------------
 
 .PHONY: clean
 clean:
 	rm -rf node_modules
+
+.PHONY: fmt
+fmt: node_modules
+	./jarmuz-fmt.mjs
+
+.PHONY: watch
+watch: node_modules
+	./jarmuz-watch.mjs

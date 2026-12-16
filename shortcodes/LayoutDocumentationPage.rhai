@@ -26,7 +26,7 @@ fn template(context, props, content) {
   let next = tree.after(context.reference.basename);
   let sections = context.table_of_contents.headings.filter(|h| h.depth == 2);
   component {
-    <LayoutMinimal>
+    <LayoutMinimal always_show_cat={"always_show_cat" in props && props.always_show_cat}>
       <div class="docs wrap">
         <nav class="chapters" aria-label="Documentation">
           <input type="checkbox" id="browse" aria-controls="chapters">
@@ -49,15 +49,6 @@ fn template(context, props, content) {
           <div class="prose">
             <h1>{context.front_matter.title}</h1>
             {content}
-            {if "show_video" in props && props.show_video {
-              component {
-                <video class="original" controls muted playsinline preload="none" data-poet-permanent
-                  aria-label="A black cat looking around"
-                  poster={context.assets.file("resources/media/press/portrait.webp")}>
-                  <source src={context.assets.file("resources/media/cat.webm")} type="video/webm">
-                </video>
-              }
-            }}
           </div>
           <nav class="pager" aria-label="Reading order">
             {if has(prev) {

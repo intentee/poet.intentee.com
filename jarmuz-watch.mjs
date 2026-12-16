@@ -16,7 +16,7 @@ jarmuz({
       break;
     case matches("resources/ts/**/*.css"):
       schedule("tcm");
-    case matches("resources/**/*.{avif,css,gif,mjs,png,svg,webm,webp}"):
+    case matches("resources/**/*.{avif,css,gif,jpg,jpeg,svg,webp}"):
       schedule("esbuild-development");
       return;
   }

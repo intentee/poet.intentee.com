@@ -7,5 +7,5 @@ primary_collection = "docs"
 
 [[collection]]
 name = "docs"
-after = "static-site-generator/building-blocks/index"
+after = "templating-engine/index"
 +++

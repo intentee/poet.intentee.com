@@ -1,52 +1,77 @@
 +++
-title = "Manage assets"
-description = "Register styles and scripts, render their HTML tags and resolve bundled file URLs."
+description = "Manage assets by using Poet's asset management system integrated with esbuild, add assets in the shortcode files with preload tags and cache-busting hashes, render assets in HTML documents, and return paths to your files."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
+title = "Managing assets"
 
 [[collection]]
 name = "docs"
-parent = "static-site-generator/references/index"
 after = "static-site-generator/references/where-to-put-css-js-assets"
+parent = "static-site-generator/references/index"
+
+[[collection]]
+name = "create_content"
 +++
 
-The asset manager maps source paths in `esbuild-meta.json` to the URLs used by the current build. Prepare the [asset pipeline](static-site-generator/references/where-to-put-css-js-assets) before using it.
+Poet comes with an asset management system that is deeply integrated with [esbuild](https://esbuild.github.io/). That makes it easy to add and render different types of assets in your project. It also generates preload tags for imported resources.
 
-## Register and render
+## context.assets.add()
 
-Call `context.assets.add(path)` to register a stylesheet or script entry point. Call `context.assets.render()` to insert the generated tags. Put the latter in the outer layout after the assets have been registered.
+The `context.assets.add()` function allows you to add assets to your shortcode files. Its most common use case is to add CSS and JS to your layouts. When you use this function, Poet handles asset optimization by:
 
-```html label:"shortcodes/LayoutMinimal.rhai"
+- Adding preload tags for imported resources like fonts, images in CSS files, and imported scripts to prevent loading waterfalls
+- Appending cache-busting hashes to asset URLs to ensure browsers load the latest version when files change
+
+Here's a practical example of how to use it in your layout file:
+
+```html label:"rhai"
 fn template(context, props, content) {
   context.assets.add("resources/css/layout-minimal.css");
+
   component {
     <!DOCTYPE html>
     <html lang="en">
       <head>
+        <link rel="canonical" href={context.reference.canonical_link}>
+
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+
         <title>{context.front_matter.title}</title>
-        <meta name="description" content={context.front_matter.description}>
+
         {context.assets.render()}
       </head>
       <body>
-        <h1>{context.front_matter.title}</h1>
-        {content}
+        <div class="page">
+          {content}
+        </div>
       </body>
     </html>
   }
 }
 ```
 
-Depending on the bundle, this emits stylesheet links, scripts and preload hints. When the bundler includes a hash in the output filename, the generated URL uses that hash.
+## context.assets.render()
 
-## Resolve a URL
+This function takes all assets added with `context.assets.add()` and renders them in the appropriate place of your HTML document. In the example above, we placed it in the `&lt;head&gt;` section of our layout file.
 
-- `context.assets.file(path)` returns the URL for a single static file. Use that URL in `src` or `href`. For JavaScript and CSS bundles, use `add` and `render`.
-- `context.assets.image(path)` selects the image output for an input. It reports an error if there is no image or more than one matching image.
+Using `context.assets.add()` and `context.assets.render()` functions as presented in the above example results in the assets rendered in the `&lt;head&gt;` of the HTML document as follows (the layout-minimal.css in the above example imports some fonts):
 
 ```html
-<img src={context.assets.image("resources/media/lake.webp")} alt="A canoe on the lake">
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v19/UcCm3FwrK3iLTcvnUwQT9g.woff2" as="font" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v19/UcCm3FwrK3iLTcvnUwoT9nA2.woff2" as="font" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v19/UcCo3FwrK3iLTcviYwY.woff2" as="font" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v19/UcCo3FwrK3iLTcvsYwYL8g.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="http://127.0.0.1:8051/assets/layout-minimal_QPTDF4HX.css">
 ```
 
-Use the original input path. Hard-coding the resulting URL makes the page depend on a particular build. See [Images and files](static-site-generator/building-blocks/assets-images-files) for Markdown and download examples.
+## context.assets.file()
+
+The `context.assets.file()` function takes a file name as an argument and then returns the file path. The most common use case for this function is to render images and other files in your content, for example:
+
+```markdown
+Lorem ipsum dolor sit amet
+
+<img src={context.assets.file("resources/media/file-name.webp")} />
+
+consectetur adipiscing elit.
+```

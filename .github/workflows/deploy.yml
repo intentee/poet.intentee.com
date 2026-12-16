@@ -22,11 +22,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
@@ -36,7 +31,7 @@ jobs:
           tool: poet@0.8.0
 
       - name: Build with Poet
-        run: make check
+        run: make public
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

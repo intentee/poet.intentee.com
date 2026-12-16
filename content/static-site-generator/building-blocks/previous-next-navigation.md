@@ -1,56 +1,137 @@
 +++
-title = "Previous and next links"
-description = "Follow reading order across a collection, skipping unpublished heading pages."
+description = "Display previous/next navigation links on your pages based on the after field in the front matter and using before and after functions in the layout file."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
+title = "Previous/Next navigation"
 
 [[collection]]
 name = "docs"
-parent = "static-site-generator/building-blocks/index"
 after = "static-site-generator/building-blocks/table-of-contents"
+parent = "static-site-generator/building-blocks/index"
+
+[[collection]]
+name = "create_content"
 +++
 
-Use a collection’s hierarchy to find the two published pages on either side of the current one. This is how the links below each article work.
+In this article, we'll cover creating a previous/next navigation for your markdown pages. It is typically  something that you place at the bottom of your content pages, to help users quickly navigate through related content items (it's especially useful on mobile!).
+
+This navigation feature builds on Poet's collection system, which you can learn more about in our [Collections navigation](static-site-generator/building-blocks/collections-navigation) article. The previous/next links follow the order you've defined for your content in the collection.
+
+Here's what we'll be building:
 
 <Figure
-  src="resources/media/previous-next-navigation/previous-next-navigation.avif"
-  alt="Previous and next links at the end of a guide."
-  width="724" height="107"
+    alt="Previous / next navigation example"
+    src="resources/media/previous-next-navigation/previous-next-navigation.avif"
+    width="934" height="451"
 />
 
-## Create a pager
+## Create a layout with the previous / next navigation
 
-This example uses the [journal collection](static-site-generator/starting-out/organize-your-pages-as-collections). Each page that uses the pager needs a primary collection.
+First, we will define the `menu_hierarchy` variable so we can find the previous and next pages in the collection sequence.
 
-```html label:"shortcodes/Pager.rhai"
+```html label:"rhai"
+let menu_hierarchy = context.primary_collection.hierarchy;
+```
+
+Next, we will use the `menu_hierarchy` in the content of the layout that is responsible for rendering the previous / next navigation. An example code may look like this:
+
+```html label:"rhai"
+<div class="documentation-page__related-pages">
+  {
+    let prev = menu_hierarchy.before(context.reference.basename);
+
+    if has(prev) {
+      component {
+        <a
+          class="documentation-page__related-pages__link documentation-page__related-pages__link--prev"
+          href={prev.canonical_link}
+        >
+          <span class="documentation-page__related-pages__link__text">{prev.front_matter.title}</span>
+        </a>
+      }
+    }
+  }
+  {
+    let next = menu_hierarchy.after(context.reference.basename);
+
+    if has(next) {
+      component {
+        <a
+          class="documentation-page__related-pages__link documentation-page__related-pages__link--next"
+          href={next.canonical_link}
+        >
+          <span class="documentation-page__related-pages__link__text">{next.front_matter.title}</span>
+        </a>
+      }
+    }
+  }
+</div>
+```
+
+What's happening in the code above is that we are creating the "previous" section:
+
+- `menu_hierarchy.before(context.reference.basename)` finds the page that comes before the current page in the collection hierarchy
+- if a previous page exists (`if has(prev)`), the code renders a link with the previous page's title and URL
+
+And the "next" section is created in the same way, but using `menu_hierarchy.after(context.reference.basename)` to find the page that comes after the current page.
+
+The previous/next order follows the `after` field relationships you define in your pages' front matter.
+
+The final layout code may look like this:
+
+```html label:"rhai"
 fn template(context, props, content) {
-  let tree = context.primary_collection.hierarchy;
-  let name = context.reference.basename;
-  let prev = tree.before(name);
-  let next = tree.after(name);
+  context.assets.add("resources/css/layout-documentation-page.css");
+
+  let menu_hierarchy = context.primary_collection.hierarchy;
+
   component {
-    <nav aria-label="Reading order">
-      {if has(prev) {
-        component {
-          <a rel="prev" href={prev.canonical_link}>
-            ← {prev.front_matter.title}
-          </a>
-        }
-      }}
-      {if has(next) {
-        component {
-          <a rel="next" href={next.canonical_link}>
-            {next.front_matter.title} →
-          </a>
-        }
-      }}
-    </nav>
+    <LayoutMinimal>
+      <div class="documentation-page">
+        <div class="documentation-page__content">
+          <div class="formatted-text">
+            <h1>
+              {context.front_matter.title}
+            </h1>
+            {content}
+          </div>
+          <div class="documentation-page__related-pages">
+            {
+              let prev = menu_hierarchy.before(context.reference.basename);
+
+              if has(prev) {
+                component {
+                  <a
+                    class="documentation-page__related-pages__link documentation-page__related-pages__link--prev"
+                    href={prev.canonical_link}
+                  >
+                    <span class="documentation-page__related-pages__link__text">{prev.front_matter.title}</span>
+                  </a>
+                }
+              }
+            }
+            {
+              let next = menu_hierarchy.after(context.reference.basename);
+
+              if has(next) {
+                component {
+                  <a
+                    class="documentation-page__related-pages__link documentation-page__related-pages__link--next"
+                    href={next.canonical_link}
+                  >
+                    <span class="documentation-page__related-pages__link__text">{next.front_matter.title}</span>
+                  </a>
+                }
+              }
+            }
+          </div>
+        </div>
+      </div>
+    </LayoutMinimal>
   }
 }
 ```
 
-## Check both ends
-
-Insert `&lt;Pager /&gt;` just before `&lt;/body&gt;` in `LayoutMinimal.rhai`. Field notes should link forward to About the author. The About page should link back to Field notes.
-
-Poet walks the flattened tree in reading order, skipping entries with `render = false`. The next link can cross a section boundary. At either end, `has` protects the lookup when there is no neighbor.
+<Note>
+If you're on the first page in the collection, no "Previous" link will appear. And similarly, if you're on the last page, no "Next" link will be shown.
+</Note>

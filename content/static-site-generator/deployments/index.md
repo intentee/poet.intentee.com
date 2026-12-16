@@ -1,11 +1,15 @@
 +++
-title = "Publishing"
-description = "Publishing in Poet."
+description = "Deploy your static site created with Poet."
 layout = "LayoutDocumentationPage"
-render = false
 primary_collection = "docs"
+render = false
+title = "Deployments"
 
 [[collection]]
 name = "docs"
-after = "ai-assistants/index"
+after = "static-site-generator/references/index"
+parent = "static-site-generator/index"
+
+[[collection]]
+name = "create_content"
 +++

@@ -1,40 +1,34 @@
 +++
-title = "Internal links"
-description = "Link to another page by path or stable document ID and navigate within a page by heading."
+description = "Create internal links to your content pages by using simplified Markdown syntax."
 layout = "LayoutDocumentationPage"
 primary_collection = "docs"
+title = "Internal links"
 
 [[collection]]
 name = "docs"
-parent = "static-site-generator/starting-out/index"
 after = "static-site-generator/building-blocks/code-blocks"
+parent = "static-site-generator/building-blocks/index"
+
+[[collection]]
+name = "create_content"
 +++
 
-Use a path relative to `content/`. Omit the file extension. This works from any directory, including a deeply nested page.
+Internal links in this static site generator follow standard Markdown link syntax but with a simplified path structure.
+
+To create an internal link, use the format `[Link Text](path/to/page)` where the path is relative to your content folder and excludes the .md file extension.
+
+For example, if you have a page located at `content/guides/getting-started.md`, you would link to it in the following way:
 
 ```markdown
-[Home](index)
-[About the author](about)
+To get started, check out the [Getting Started Guide](guides/getting-started).
 ```
 
-Those links point to `content/index.md` and `content/about.md`. If you add `content/lessons/first.md`, link to it with `[First lesson](lessons/first)`. For a directory index, use its full name, such as `lessons/index`. Poet resolves the public URL during the build.
+## Linking to a page by its ID
 
-## Link by document ID
-
-Give a page a unique `id` in its front matter. Add `id = "author"` to the About page above any table headers. Now you can move the file without changing this link.
+What if you decide to move the page later on? You can give it an `id` in the [front matter](static-site-generator/references/front-matter) and use that instead of the path. For example, we added `id = "install"` to our installation page, so we can link to it like this:
 
 ```markdown
-[About the author](#author)
+[Installation](#install)
 ```
 
-The same lookup works in a shortcode with `context.link_to("#author")`. A missing target, duplicate ID or link to a page with `render = false` causes a build error.
-
-## Jump to a heading
-
-In a Markdown link, `#author` means a document ID. For an ordinary in-page anchor use an HTML link that targets the heading’s generated ID.
-
-```html
-<a href="#jump-to-a-heading">Jump to a heading</a>
-```
-
-For generated navigation, use the actual IDs from the [table of contents](static-site-generator/building-blocks/table-of-contents).
+As long as we keep the same ID, we can move the page without having to change the links to it.
